@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0e1a">
+    <title>NEON EMPIRE</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- LOADING -->
+        <div id="loading" class="loading-screen">
+            <div class="loading-logo">NEON<span>EMPIRE</span></div>
+            <div class="loading-text">Загрузка...</div>
+        </div>
+
+        <!-- MAIN -->
+        <div id="main" class="main-screen hidden">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="topbar-logo">⚡ NEON</div>
+                </div>
+                <div class="topbar-center">
+                    <div class="topbar-balance">
+                        <span id="balance">0</span> <small>NEON</small>
+                    </div>
+                    <div class="topbar-income">+<span id="income">0</span>/сек</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-energy">⚡ <span id="energy">100</span>/100</div>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="content" id="content">
+                <!-- Главная -->
+                <div class="view active" id="view-home">
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profileAvatar">👤</div>
+                        <div class="profile-name" id="profileName">Игрок</div>
+                        <div class="profile-level">Уровень <span id="profileLevel">1</span></div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Баланс</div><div class="stat-value" id="sBalance">0</div></div>
+                        <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-label">Доход/сек</div><div class="stat-value" id="sIncome">0</div></div>
+                        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-label">Репутация</div><div class="stat-value" id="sRep">0</div></div>
+                        <div class="stat-card"><div class="stat-icon">⚔️</div><div class="stat-label">Побед</div><div class="stat-value" id="sWins">0</div></div>
+                        <div class="stat-card"><div class="stat-icon">💎</div><div class="stat-label">Активы</div><div class="stat-value" id="sHoldings">0</div></div>
+                        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-label">Друзей</div><div class="stat-value" id="sFriends">0</div></div>
+                    </div>
+                    <button class="btn-primary" id="dailyBtn">🎁 Забрать ежедневный бонус</button>
+                </div>
+
+                <!-- Шахта -->
+                <div class="view" id="view-mine">
+                    <h2 class="view-title">⛏️ Шахта</h2>
+                    <p class="view-desc">Добывай ресурсы. Тратит энергию. У каждого ресурса кулдаун.</p>
+                    <div class="mine-grid" id="mineGrid"></div>
+                </div>
+
+                <!-- Бизнес -->
+                <div class="view" id="view-business">
+                    <h2 class="view-title">🏭 Бизнес</h2>
+                    <p class="view-desc">Здания приносят пассивный доход каждую минуту.</p>
+                    <div class="business-list" id="businessList"></div>
+                </div>
+
+                <!-- Биржа -->
+                <div class="view" id="view-market">
+                    <h2 class="view-title">📈 Биржа</h2>
+                    <p class="view-desc">Цены меняются каждую минуту. Купи дёшево — продай дорого.</p>
+                    <div class="market-list" id="marketList"></div>
+                </div>
+
+                <!-- Арена -->
+                <div class="view" id="view-arena">
+                    <h2 class="view-title">⚔️ Арена</h2>
+                    <p class="view-desc">Победа: +500 NEON. Поражение: -200 NEON.</p>
+                    <div class="arena-list" id="arenaList"></div>
+                </div>
+
+                <!-- Экспедиции -->
+                <div class="view" id="view-expeditions">
+                    <h2 class="view-title">🗺️ Экспедиции</h2>
+                    <div id="expActive" class="exp-active"></div>
+                    <div class="exp-list" id="expList"></div>
+                </div>
+
+                <!-- Квесты -->
+                <div class="view" id="view-quests">
+                    <h2 class="view-title">🎯 Квесты</h2>
+                    <div class="quest-list" id="questList"></div>
+                </div>
+
+                <!-- Друзья -->
+                <div class="view" id="view-friends">
+                    <h2 class="view-title">👥 Друзья</h2>
+                    <div class="friend-add">
+                        <input id="friendIdInput" type="number" placeholder="ID друга" />
+                        <button id="friendAddBtn">Добавить</button>
+                    </div>
+                    <div class="friend-list" id="friendList"></div>
+                </div>
+
+                <!-- Клан -->
+                <div class="view" id="view-clan">
+                    <h2 class="view-title">🏰 Клан</h2>
+                    <div id="clanContent"></div>
+                </div>
+
+                <!-- Чат -->
+                <div class="view" id="view-chat">
+                    <h2 class="view-title">💬 Чат</h2>
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-row">
+                        <input id="chatInput" type="text" placeholder="Сообщение..." maxlength="300" />
+                        <button id="chatSendBtn">➤</button>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="view" id="view-stats">
+                    <h2 class="view-title">📊 Статистика</h2>
+                    <div class="stats-tabs">
+                        <button class="stats-tab active" data-mode="balance">💰 Баланс</button>
+                        <button class="stats-tab" data-mode="wins">⚔️ Победы</button>
+                    </div>
+                    <div id="topList"></div>
+                </div>
+            </main>
+
+            <!-- BOTTOM NAV -->
+            <nav class="bottom-nav" id="bottomNav">
+                <button class="bn-btn active" data-view="home">🏠</button>
+                <button class="bn-btn" data-view="mine">⛏️</button>
+                <button class="bn-btn" data-view="business">🏭</button>
+                <button class="bn-btn" data-view="market">📈</button>
+                <button class="bn-btn" data-view="arena">⚔️</button>
+                <button class="bn-btn" data-view="more">⋯</button>
+            </nav>
+
+            <!-- MORE MENU -->
+            <div class="more-menu hidden" id="moreMenu">
+                <button class="more-item" data-view="expeditions">🗺️ Экспедиции</button>
+                <button class="more-item" data-view="quests">🎯 Квесты</button>
+                <button class="more-item" data-view="friends">👥 Друзья</button>
+                <button class="more-item" data-view="clan">🏰 Клан</button>
+                <button class="more-item" data-view="chat">💬 Чат</button>
+                <button class="more-item" data-view="stats">📊 Статистика</button>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toastContainer"></div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
